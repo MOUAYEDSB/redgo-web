@@ -1,0 +1,176 @@
+@import "tailwindcss";
+
+/* Tailwind v4: use .dark class for dark mode (not media query) */
+@variant dark (&:where(.dark, .dark *));
+
+:root {
+  /* Light theme — Smooth Light */
+  --background: #F1F4F9;
+  --secondary-bg: #FFFFFF;
+  --card-bg: #FFFFFF;
+  --elevated-bg: #E8ECF4;
+  --border-color: #E2E8F0;
+  --foreground: #0F172A;
+  --foreground-secondary: #64748B;
+
+  /* Fonts */
+  --font-sans: var(--font-geist-sans, ui-sans-serif, system-ui, sans-serif);
+
+  /* Brand colors (consistent in both themes) */
+  --color-primary: #FF202A;
+  --color-primary-dark: #CC1A22;
+  --color-success: #22C55E;
+  --color-info: #38BDF8;
+  --color-warning: #F59E0B;
+  --color-error: #EF4444;
+}
+
+.dark {
+  /* Dark theme — Neon Dark */
+  --background: #09090B;
+  --secondary-bg: #121216;
+  --card-bg: #18181F;
+  --elevated-bg: #22222B;
+  --border-color: #272732;
+  --foreground: #F4F4F5;
+  --foreground-secondary: #9CA3AF;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #FF202A;
+}
+
+/* Selection */
+::selection {
+  background: rgba(255, 32, 42, 0.2);
+  color: var(--foreground);
+}
+
+/* Focus rings */
+*:focus-visible {
+  outline: 2px solid #FF202A;
+  outline-offset: 2px;
+}
+
+/* Card component */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+}
+
+.card-elevated {
+  background: var(--elevated-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+}
+
+/* Pill badge */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* Navbar backdrop */
+.navbar-blur {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-red {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 32, 42, 0.4); }
+  70% { box-shadow: 0 0 0 10px rgba(255, 32, 42, 0); }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-pulse-red {
+  animation: pulse-red 2s infinite;
+}
+
+/* Prose styles for legal pages */
+.prose-custom h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  color: var(--foreground);
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.prose-custom h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+  color: var(--foreground);
+}
+
+.prose-custom p {
+  margin-bottom: 0.75rem;
+  color: var(--foreground-secondary);
+  line-height: 1.7;
+}
+
+.prose-custom ul {
+  list-style: disc;
+  padding-left: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.prose-custom ul li {
+  color: var(--foreground-secondary);
+  margin-bottom: 0.35rem;
+  line-height: 1.6;
+}
+
+.prose-custom a {
+  color: #FF202A;
+  text-decoration: underline;
+}
+
+.prose-custom strong {
+  color: var(--foreground);
+  font-weight: 600;
+}
